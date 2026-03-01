@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Quize – Admin Panel</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="bg-layer"></div>
+
+  <div class="admin-wrapper">
+
+    <!-- Header -->
+    <header class="admin-header">
+      <div>
+        <div class="admin-logo">🏆 INDIAN QUIZE — Admin Panel</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:4px;">
+          Manage your quiz questions and settings
+        </div>
+      </div>
+      <div class="admin-header-btns">
+        <button class="btn btn-danger" id="reset-btn">🔄 Reset to Default</button>
+        <a href="index.html" class="btn btn-gold">▶ Launch Quiz</a>
+      </div>
+    </header>
+
+    <!-- Settings Bar -->
+    <div class="settings-bar">
+      <div class="setting-group">
+        <span class="setting-label">📊 Questions per Quiz</span>
+        <input type="number" class="setting-input" id="question-count" min="1" max="50" value="10">
+      </div>
+      <div class="setting-group">
+        <span class="setting-label">⏱️ Timer (seconds)</span>
+        <input type="number" class="setting-input" id="timer-seconds" min="5" max="60" value="10">
+      </div>
+      <button class="btn btn-purple" id="save-settings-btn">💾 Save Settings</button>
+      <button class="btn btn-gold" id="start-quiz-btn">🚀 Start New Quiz</button>
+    </div>
+
+    <!-- Add Question Form -->
+    <div class="form-card">
+      <div class="form-title">➕ Add New Question</div>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Question (English) *</label>
+          <textarea id="q-en" placeholder="Enter question in English..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Question (Hindi)</label>
+          <textarea id="q-hi" placeholder="प्रश्न हिंदी में दर्ज करें..."></textarea>
+        </div>
+      </div>
+
+      <div style="margin: 20px 0 12px;">
+        <label style="font-size:0.85rem;color:rgba(255,215,0,0.8);letter-spacing:0.08em;text-transform:uppercase;">Options (A / B / C / D)</label>
+      </div>
+
+      <div class="options-grid">
+        <div class="option-group">
+          <label>Option A – English</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">A</span>
+            <input type="text" id="opt-a-en" placeholder="Option A">
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Option A – Hindi</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">A</span>
+            <input type="text" id="opt-a-hi" placeholder="विकल्प A">
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Option B – English</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">B</span>
+            <input type="text" id="opt-b-en" placeholder="Option B">
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Option B – Hindi</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">B</span>
+            <input type="text" id="opt-b-hi" placeholder="विकल्प B">
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Option C – English</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">C</span>
+            <input type="text" id="opt-c-en" placeholder="Option C">
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Option C – Hindi</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">C</span>
+            <input type="text" id="opt-c-hi" placeholder="विकल्प C">
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Option D – English</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">D</span>
+            <input type="text" id="opt-d-en" placeholder="Option D">
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Option D – Hindi</label>
+          <div class="option-input-wrap">
+            <span class="option-badge">D</span>
+            <input type="text" id="opt-d-hi" placeholder="विकल्प D">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top: 20px;">
+        <div class="form-group">
+          <label>✅ Correct Answer *</label>
+          <div class="correct-selector">
+            <button type="button" class="correct-btn active">A</button>
+            <button type="button" class="correct-btn">B</button>
+            <button type="button" class="correct-btn">C</button>
+            <button type="button" class="correct-btn">D</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>💰 Prize Amount</label>
+          <input type="text" id="prize" placeholder="e.g. ₹50,000">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-gold" id="add-question-btn">➕ Add Question</button>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- Question List -->
+    <div class="questions-section">
+      <div class="section-header">
+        <span class="section-title">📋 All Questions</span>
+        <span class="question-count-badge" id="question-count-badge">0</span>
+      </div>
+      <div id="questions-list"></div>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
